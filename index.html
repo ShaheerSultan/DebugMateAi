@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DebugMate AI — Fix Code Errors Instantly</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Geist+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!--  NAVBAR  -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon">⬡</span>
+        DebugMate <span class="logo-accent">AI</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li>
+          <a href="https://github.com" target="_blank" class="nav-github">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!--  HERO  -->
+  <section class="hero" id="home">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span> AI-Powered Debugging
+      </div>
+      <h1 class="hero-title">
+        Fix Your Code Errors<br/>
+        <span class="title-accent">Instantly with AI</span>
+      </h1>
+      <p class="hero-sub">
+        Paste your broken code, describe the error — and watch DebugMate AI
+        diagnose the issue and deliver a clean fix in seconds.
+        No Stack Overflow hunting required.
+      </p>
+      <div class="hero-actions">
+        <a href="#debugger" class="btn btn-primary">
+          Start Debugging
+          <span class="btn-arrow">→</span>
+        </a>
+        <a href="#how-it-works" class="btn btn-ghost">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-n">4+</span><span class="stat-l">Languages</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-n">AI</span><span class="stat-l">Powered</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-n">∞</span><span class="stat-l">Queries</span></div>
+      </div>
+    </div>
+    <div class="hero-terminal" aria-hidden="true">
+      <div class="terminal-bar">
+        <span class="t-dot t-red"></span>
+        <span class="t-dot t-yellow"></span>
+        <span class="t-dot t-green"></span>
+        <span class="t-title">error.log</span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-line"><span class="t-err">✗</span> TypeError: Cannot read properties of undefined</div>
+        <div class="t-line t-dim">  at getUserData (app.js:42:18)</div>
+        <div class="t-line t-dim">  at async fetchProfile (app.js:87:5)</div>
+        <div class="t-line t-blank"></div>
+        <div class="t-line"><span class="t-ai">◆ DebugMate AI</span></div>
+        <div class="t-line t-fix t-typing">Checking <span class="t-hl">optional chaining</span> on line 42...</div>
+        <div class="t-line t-fix">Apply fix: <span class="t-hl">user?.data?.name</span></div>
+        <div class="t-line t-ok">✓ Issue resolved</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ DEBUGGER ░░ -->
+  <section class="debugger-section" id="debugger">
+    <div class="section-label">// debugger</div>
+    <h2 class="section-title">Analyze Your Error</h2>
+    <p class="section-sub">Paste code + error message — AI handles the rest.</p>
+
+    <div class="debugger-card">
+      <div class="debugger-form">
+
+        <!-- Language -->
+        <div class="form-row">
+          <label class="form-label" for="language">Language</label>
+          <div class="select-wrap">
+            <select id="language" class="form-select">
+              <option value="javascript">JavaScript</option>
+              <option value="python">Python</option>
+              <option value="cpp">C++</option>
+              <option value="java">Java</option>
+            </select>
+            <span class="select-arrow">▾</span>
+          </div>
+        </div>
+
+        <!-- Code input -->
+        <div class="form-row">
+          <label class="form-label" for="code-input">
+            Your Code
+            <span class="form-hint">paste the relevant snippet</span>
+          </label>
+          <div class="textarea-wrap">
+            <div class="line-numbers" id="line-numbers" aria-hidden="true">1</div>
+            <textarea
+              id="code-input"
+              class="form-textarea code-area"
+              placeholder="// paste your code here..."
+              spellcheck="false"
+              rows="12"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Error message -->
+        <div class="form-row">
+          <label class="form-label" for="error-input">
+            Error Message
+            <span class="form-hint">from console / terminal</span>
+          </label>
+          <textarea
+            id="error-input"
+            class="form-textarea"
+            placeholder="TypeError: Cannot read properties of undefined..."
+            rows="4"
+          ></textarea>
+        </div>
+
+        <div id="validation-msg" class="validation-msg" role="alert"></div>
+
+        <button class="btn btn-primary btn-full" id="analyze-btn">
+          <span id="btn-label">Analyze Error</span>
+          <span class="btn-icon" id="btn-icon">⚡</span>
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div class="loader-overlay" id="loader" hidden>
+        <div class="loader-inner">
+          <div class="loader-ring"></div>
+          <div class="loader-text">
+            <span class="loader-title">Analyzing your code…</span>
+            <span class="loader-sub" id="loader-step">Reading error context</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--  AI RESULT  -->
+  <section class="result-section" id="result-section" hidden>
+    <div class="section-label">// ai_result</div>
+    <h2 class="section-title">Diagnosis Complete</h2>
+
+    <div class="result-grid">
+
+      <div class="result-card" id="card-explanation">
+        <div class="result-card-header">
+          <span class="rc-icon">🔍</span>
+          <span class="rc-title">Error Explanation</span>
+        </div>
+        <div class="result-body" id="explanation-text"></div>
+      </div>
+
+      <div class="result-card" id="card-solution">
+        <div class="result-card-header">
+          <span class="rc-icon">💡</span>
+          <span class="rc-title">Suggested Solution</span>
+        </div>
+        <div class="result-body" id="solution-text"></div>
+      </div>
+
+      <div class="result-card result-card-wide" id="card-code">
+        <div class="result-card-header">
+          <span class="rc-icon">✅</span>
+          <span class="rc-title">Corrected Code</span>
+          <button class="copy-btn" id="copy-btn" title="Copy fixed code">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copy-label">Copy Code</span>
+          </button>
+        </div>
+        <pre class="code-block" id="fixed-code"></pre>
+      </div>
+
+    </div>
+
+    <button class="btn btn-ghost btn-center" id="reset-btn">← Debug Another Error</button>
+  </section>
+
+  <!-- ░░ FEATURES ░░ -->
+  <section class="features-section" id="features">
+    <div class="section-label">// features</div>
+    <h2 class="section-title">Why DebugMate AI?</h2>
+    <p class="section-sub">Built for developers who want answers fast.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>AI Error Analysis</h3>
+        <p>Deep-reads your code and error context to pinpoint the root cause — not just the symptom.</p>
+        <div class="feature-line"></div>
+      </div>
+      <div class="feature-card feature-card-accent">
+        <div class="feature-icon">⚡</div>
+        <h3>Instant Fix Suggestions</h3>
+        <p>Get a corrected, runnable code snippet in seconds. Copy and paste directly into your editor.</p>
+        <div class="feature-line"></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>Multi-language Support</h3>
+        <p>JavaScript, Python, C++, and Java — with more languages coming soon as the model improves.</p>
+        <div class="feature-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!--  HOW IT WORKS  -->
+  <section class="hiw-section" id="how-it-works">
+    <div class="section-label">// how_it_works</div>
+    <h2 class="section-title">Three Steps to Fixed Code</h2>
+    <div class="hiw-steps">
+      <div class="hiw-step">
+        <div class="hiw-num">01</div>
+        <div class="hiw-connector" aria-hidden="true"></div>
+        <div class="hiw-info">
+          <h3>Paste Your Code</h3>
+          <p>Select your language and drop in the relevant snippet. No need for the entire file.</p>
+        </div>
+      </div>
+      <div class="hiw-step">
+        <div class="hiw-num">02</div>
+        <div class="hiw-connector" aria-hidden="true"></div>
+        <div class="hiw-info">
+          <h3>Add Error Message</h3>
+          <p>Copy the exact error from your console or terminal and paste it in.</p>
+        </div>
+      </div>
+      <div class="hiw-step">
+        <div class="hiw-num">03</div>
+        <div class="hiw-info">
+          <h3>Get AI-Powered Solution</h3>
+          <p>DebugMate AI analyzes the problem and returns a clear explanation plus fixed code.</p>
+        </div>
+      </div>
+    </div>
+    <div class="hiw-cta">
+      <a href="#debugger" class="btn btn-primary">Try It Now →</a>
+    </div>
+  </section>
+
+  <!--  FOOTER  -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="#" class="logo footer-logo">
+        <span class="logo-icon">⬡</span>
+        DebugMate <span class="logo-accent">AI</span>
+      </a>
+      <p class="footer-copy">© 2025 DebugMate AI. Built for developers, by developers.</p>
+      <a href="https://github.com" target="_blank" class="footer-gh">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
